@@ -1,0 +1,670 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior-x: none;
+  background-color: var(--sky-midnight);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visually hidden accessible utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-paper);
+}
+
+/* Focus indicators (High-contrast >= 3:1) */
+:where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--honey-gold);
+  outline-offset: 3px;
+}
+
+/* Typography Helpers */
+.title-storybook {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 85, 'WONK' 1;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.doodle-heading {
+  font-family: var(--font-doodle);
+  font-variation-settings: 'BNCE' 42, 'INFM' 75;
+  line-height: 1.24;
+  margin: 0;
+}
+
+.hand-note {
+  font-family: var(--font-hand);
+  letter-spacing: 0.01em;
+}
+
+.sticker-tag {
+  font-family: var(--font-sticker);
+}
+
+/* Global Watercolor Paper Grain Overlay */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+}
+
+/* Paper Surfaces & Craft Cards */
+.paper-card {
+  background-color: var(--paper-card);
+  background-image: radial-gradient(rgba(146, 119, 123, 0.13) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  color: var(--ink-primary);
+  border-radius: 28px;
+  border: 2px solid rgba(74, 52, 55, 0.14);
+  box-shadow: var(--shadow-paper);
+}
+
+.paper-card-night {
+  background-color: var(--paper-card);
+  background-image: radial-gradient(rgba(146, 119, 123, 0.13) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+  color: var(--ink-primary);
+  border-radius: 28px;
+  border: 2px solid rgba(255, 240, 224, 0.35);
+  box-shadow: var(--shadow-card-night);
+}
+
+.stitched-card {
+  background: var(--paper-card);
+  border: 2px dashed rgba(74, 52, 55, 0.25);
+  outline: 1.5px dashed rgba(216, 90, 121, 0.24);
+  outline-offset: -7px;
+  border-radius: 20px;
+}
+
+.stamp-frame {
+  --r: 10px;
+  padding: var(--r);
+  background: radial-gradient(50% 50%, #0000 66%, var(--paper-card) 68%) round
+    var(--r) var(--r) / calc(2 * var(--r)) calc(2 * var(--r));
+  filter: var(--shadow-sticker);
+}
+
+/* Washi Tape Variants */
+.washi-tape {
+  position: relative;
+}
+.washi-tape::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 84px;
+  height: 22px;
+  background-color: var(--tape-pink);
+  border-left: 2px dashed rgba(61, 44, 46, 0.14);
+  border-right: 2px dashed rgba(61, 44, 46, 0.14);
+  box-shadow: 0 2px 5px rgba(61, 44, 46, 0.1);
+  z-index: 4;
+  pointer-events: none;
+}
+.washi-mint::before {
+  background-color: var(--tape-mint);
+  transform: translateX(-50%) rotate(2.2deg);
+}
+.washi-butter::before {
+  background-color: var(--tape-butter);
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+.washi-lavender::before {
+  background-color: var(--tape-lavender);
+  transform: translateX(-50%) rotate(3deg);
+}
+
+/* Tactile Spring Sticker & Button Physics */
+.cute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ink-outline);
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  font-family: var(--font-doodle);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink-outline);
+  transition:
+    transform 0.28s ease-out,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  transition-timing-function: var(--spring-ease);
+}
+
+.cute-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: var(--paper-peach-wash);
+}
+
+.cute-btn:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 var(--ink-outline);
+}
+
+.cute-btn-rose {
+  background: var(--rose-berry);
+  color: #ffffff;
+  border-color: var(--ink-outline);
+}
+
+.cute-btn-rose:hover {
+  background: var(--rose-berry-hover);
+}
+
+.cute-btn-gold {
+  background: var(--butter-cream);
+  color: var(--ink-primary);
+}
+
+.cute-btn-gold:hover {
+  background: #ffe082;
+}
+
+.cute-btn[aria-disabled='true'],
+.cute-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 1px 0 rgba(74, 52, 55, 0.4);
+}
+
+/* Die-Cut Stickers & Gentle Breathing */
+.nano-sticker {
+  filter: url(#sticker-cutout) drop-shadow(0 10px 16px rgba(42, 26, 28, 0.2));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes character-breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.015, 0.985);
+  }
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes sketch-boil {
+  0% {
+    filter: url(#boil-0);
+  }
+  25% {
+    filter: url(#boil-1);
+  }
+  50% {
+    filter: url(#boil-2);
+  }
+  75% {
+    filter: url(#boil-3);
+  }
+  100% {
+    filter: url(#boil-0);
+  }
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-breathe {
+    animation: character-breathe 4.4s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+
+  .animate-float {
+    animation: gentle-float 5.2s ease-in-out infinite;
+  }
+
+  .doodle-boil {
+    contain: layout paint;
+    animation: sketch-boil 0.56s steps(1) infinite;
+  }
+
+  .twinkle-star {
+    animation: twinkle-star 3.6s ease-in-out infinite;
+  }
+
+  .lantern-bob {
+    animation: gentle-float 4.6s ease-in-out infinite;
+  }
+
+  .vinyl-spinning {
+    animation: spin-slow 4s linear infinite;
+  }
+}
+
+/* Respect User's Motion Pause Button Too! */
+body[data-motion-paused='true'] .animate-breathe,
+body[data-motion-paused='true'] .animate-float,
+body[data-motion-paused='true'] .doodle-boil,
+body[data-motion-paused='true'] .twinkle-star,
+body[data-motion-paused='true'] .lantern-bob,
+body[data-motion-paused='true'] .vinyl-spinning {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cute-btn {
+    transition: background-color 0.15s ease;
+  }
+  .cute-btn:hover,
+  .cute-btn:active {
+    transform: none;
+  }
+}
+
+/* Native Modal <dialog> per Modern Web Guidance */
+dialog.storybook-dialog {
+  margin: auto;
+  padding: 0;
+  border: 2.5px solid var(--ink-outline);
+  border-radius: 28px;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  max-width: min(92vw, 600px);
+  max-height: min(88dvh, 720px);
+  box-shadow: 0 28px 70px rgba(25, 16, 28, 0.45);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.storybook-dialog {
+    transform: scale(0.94) translateY(8px);
+  }
+}
+
+dialog.storybook-dialog[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.storybook-dialog[open] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.storybook-dialog[open] {
+    transform: scale(1) translateY(0);
+  }
+  @starting-style {
+    dialog.storybook-dialog[open] {
+      transform: scale(0.94) translateY(8px);
+    }
+  }
+}
+
+dialog.storybook-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.storybook-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(24, 17, 34, 0);
+  backdrop-filter: blur(4px);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.storybook-dialog[open]::backdrop {
+  background-color: rgba(24, 17, 34, 0.56);
+}
+
+@starting-style {
+  dialog.storybook-dialog[open]::backdrop {
+    background-color: rgba(24, 17, 34, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.storybook-dialog,
+  dialog.storybook-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* =========================================================================
+   HORIZONTAL PROGRESSIVE JOURNEY SHELL (3-Row Grid: Header / Stage / Dock)
+   ========================================================================= */
+.journey-viewport {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+.journey-header {
+  position: relative;
+  z-index: 30;
+  padding: max(10px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+.journey-header[data-theme='day'] {
+  background: rgba(255, 248, 240, 0.85);
+  border-bottom-color: rgba(74, 52, 55, 0.12);
+}
+
+.journey-header[data-theme='night'],
+.journey-header[data-theme='dusk'] {
+  background: rgba(26, 20, 42, 0.72);
+}
+
+.journey-main {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.journey-scroller {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.journey-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Continuous Sky Gradient Backdrop Spanning All 7 Chapters */
+.journey-track {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  height: 100%;
+  width: max-content;
+  background: linear-gradient(
+    90deg,
+    #1d1830 0%,
+    #251e3b 14%,
+    #352643 28%,
+    #4c324a 43%,
+    #fae8ec 58%,
+    #fff7ee 74%,
+    #fde6ef 84%,
+    #261f3b 100%
+  );
+}
+
+.chapter-slide {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 16px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 90, 121, 0.35) transparent;
+}
+
+@media (min-width: 900px) {
+  .chapter-slide {
+    padding: 16px 44px;
+  }
+}
+
+.chapter-inner {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.journey-dock-wrap {
+  position: relative;
+  z-index: 30;
+  padding: 8px max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+.journey-dock-wrap[data-theme='day'] {
+  background: rgba(255, 248, 240, 0.88);
+  border-top-color: rgba(74, 52, 55, 0.12);
+}
+
+.journey-dock-wrap[data-theme='night'],
+.journey-dock-wrap[data-theme='dusk'] {
+  background: rgba(26, 20, 42, 0.72);
+}
+
+/* Subtle Scrollability Edge Hints */
+.scroll-fade-left,
+.scroll-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.25s ease;
+}
+.scroll-fade-left {
+  left: 0;
+  background: linear-gradient(to right, rgba(24, 18, 34, 0.14), transparent);
+}
+.scroll-fade-right {
+  right: 0;
+  background: linear-gradient(to left, rgba(24, 18, 34, 0.14), transparent);
+}
+
+/* Coarse Pointer Touch Target Ergonomics (>=44px effective tap area) */
+.cute-btn-compact {
+  padding: 6px 12px;
+  min-inline-size: 38px;
+  min-block-size: 36px;
+  font-size: 0.8rem;
+}
+
+.step-dot-btn {
+  position: relative;
+}
+.step-dot-btn::after {
+  content: '';
+  position: absolute;
+  inset-block: -9px;
+  inset-inline: -2px;
+}
+
+@media (pointer: coarse) {
+  .cute-btn,
+  .cute-btn-compact {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+
+/* Mobile Compact Chrome Adjustments */
+@media (max-width: 560px) {
+  .journey-header {
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+  }
+  .header-chapter-title {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .header-btn-text {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .journey-dock-wrap {
+    padding: 6px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+}
+
+/* Interactive Flip Card Utilities */
+.flip-perspective {
+  perspective: 1100px;
+}
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s ease-out;
+  transition-timing-function: var(--spring-ease);
+}
+.flip-inner[data-flipped='true'] {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-scroller {
+    scroll-behavior: auto;
+  }
+  .flip-inner {
+    transition: none;
+  }
+}
+
+/* Accessible Toggle Switch Knob */
+.cute-toggle-switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  border: 1.5px solid #4A3437;
+  transition: transform 0.25s ease-out;
+  transition-timing-function: var(--spring-ease);
+}
+.cute-toggle-switch:checked::before {
+  transform: translateX(20px);
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-btn-label {
+    display: none;
+  }
+}
